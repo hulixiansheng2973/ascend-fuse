@@ -44,10 +44,11 @@ def table(path, rows):
 def compare(out, ref, kind):
     if out.shape != ref.shape:
         raise ValueError(f"shape mismatch: {out.shape}, {ref.shape}")
-    x, y = (t.detach().cpu().float().flatten() for t in (out, ref))
+    # CPU FP64 accumulation prevents cosine drift on long BF16 vectors.
+    x, y = (t.detach().cpu().double().flatten() for t in (out, ref))
     d = (x - y).abs()
     rel = d / y.abs().clamp_min(1e-6)
-    cosine = float(torch.nn.functional.cosine_similarity(x, y, dim=0))
+    cosine = float(torch.nn.functional.cosine_similarity(x, y, dim=0).clamp(-1,1))
     rel_l2 = float(d.norm() / y.norm().clamp_min(1e-12))
     finite = bool(x.isfinite().all() and y.isfinite().all())
     gate = GATES[kind]

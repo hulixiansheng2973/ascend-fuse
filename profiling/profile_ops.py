@@ -26,9 +26,14 @@ def main():
             torch.npu.synchronize()
             print("capture",root, "calls",args.calls,"stride",data[0].stride(),flush=True)
             with prof.profile(activities=[prof.ProfilerActivity.CPU,prof.ProfilerActivity.NPU],
+                        schedule=prof.schedule(wait=0,warmup=1,active=1,repeat=1),
+                        experimental_config=prof._ExperimentalConfig(export_type=prof.ExportType.Text),
                         record_shapes=True, with_stack=False, profile_memory=False,
                         on_trace_ready=prof.tensorboard_trace_handler(str(root.resolve()),
                                                                      analyse_flag=True)) as ctx:
+                op(*data,1e-6)
+                torch.npu.synchronize()
+                ctx.step()
                 for _ in range(args.calls):
                     op(*data,1e-6)
                 torch.npu.synchronize()
