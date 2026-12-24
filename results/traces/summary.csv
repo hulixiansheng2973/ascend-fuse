@@ -1,0 +1,9 @@
+path,rows,layout,calls,kernels_per_call,enqueues_per_call,kernel_sum_mean_us,kernel_sum_median_us,host_op_mean_us,enqueue_mean_us,kernel_counts
+fused,1,dense,20,1,1.0,1.6090000000000004,1.6,66.36099999999999,7.8835,"{""AddRmsNorm"": 20}"
+fused,128,dense,20,1,1.0,7.038000000000001,7.029999999999999,67.3875,8.1025,"{""AddRmsNorm"": 20}"
+fused,128,strided,20,2,1.0,23.764,23.71,99.21149999999999,8.8785,"{""AddRmsNorm"": 20, ""aclnnContiguous_StridedSliceAiCore_StridedSlice"": 20}"
+fused,2048,dense,20,1,1.0,17.197,17.009999999999998,67.9465,8.129499999999998,"{""AddRmsNorm"": 20}"
+split,1,dense,20,2,2.0,5.1579999999999995,5.16,79.57749999999997,12.505999999999998,"{""RmsNorm"": 20, ""aclnnAdd_AddAiCore_Add"": 20}"
+split,128,dense,20,2,2.0,10.053999999999998,10.11,98.908,15.344000000000003,"{""RmsNorm"": 20, ""aclnnAdd_AddAiCore_Add"": 20}"
+split,128,strided,20,3,2.0,25.228,24.89,84.84449999999998,14.516500000000002,"{""RmsNorm"": 20, ""aclnnAdd_AddAiCore_Add"": 20, ""aclnnAdd_StridedSliceAiCore_StridedSlice"": 20}"
+split,2048,dense,20,2,2.0,32.988,31.9,98.26200000000003,15.24,"{""RmsNorm"": 20, ""aclnnAdd_AddAiCore_Add"": 20}"

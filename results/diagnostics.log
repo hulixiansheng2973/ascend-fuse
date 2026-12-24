@@ -1,0 +1,11 @@
+Thu Dec 24 10:23:32 UTC 2026
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5269.86it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+Chat check 1
+Chat check 2
+Chat check 3
+Chat check 4
+Chat check 5
+Chat check 6
+exit=0
+Thu Dec 24 10:24:54 UTC 2026

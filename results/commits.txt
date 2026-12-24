@@ -1,0 +1,7 @@
+fa023c59b58c8caafdc33b63a4b74f36e78879bc 2026-12-24T10:13:30+00:00 Define reference, three paths and accuracy gates
+c4b0c5689f209e63b154a19720b549a6a1c4570e 2026-12-24T10:15:17+00:00 Benchmark dense kernels, profile strides and compare Qwen3 paths
+b44e169f98e7f09ca3362149c297355258710a66 2026-12-24T10:20:07+00:00 Use FP64 for model comparisons; isolate bounded profiling steps and verify counts
+3104d40b8f4f503773052acd319c37159e8c2354 2026-12-24T10:22:30+00:00 Probe additional bilingual prompts and time host spans separately
+2a08e2607a16b65c1b8d50d42c5faabc3b98b0ec 2026-12-24T10:24:54+00:00 Pin input digests and offer isolated quick and full reruns
+ba972a6729ab6a589b912ffa8506c0e0eed5843d 2026-12-24T10:26:05+00:00 Replay first divergent tokens and inspect candidate scores
+78bd0814ab6160739f4f2cf771cc09511342c781 2026-12-24T10:27:33+00:00 Independently reconstruct summaries from the saved observations

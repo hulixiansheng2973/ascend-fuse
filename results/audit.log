@@ -1,0 +1,15 @@
+PASS | 256 outputs, 4 alias checks, 9600 timing rows, 48 configurations
+PASS | 8 independent profiler captures, 20 complete operator sequences each
+model | tokens matching native 800 / 800
+  split -> fused | total change -0.794% | faster in 10/10 paired rounds
+  cross_split -> cross_fused | total change -1.989% | faster in 10/10 paired rounds
+  native -> cross_fused | total change -9.923% | faster in 10/10 paired rounds
+confirm | tokens matching native 800 / 800
+  split -> fused | total change -1.099% | faster in 10/10 paired rounds
+  cross_split -> cross_fused | total change -1.994% | faster in 10/10 paired rounds
+  native -> cross_fused | total change -10.301% | faster in 10/10 paired rounds
+split -> fused | chat tokens matched 80 / 96
+cross_split -> cross_fused | chat tokens matched 96 / 96
+native -> cross_fused | chat tokens matched 94 / 96
+Replayed top-1 matches 10 / 10
+PASS | timing identities and per-round summaries reproduced

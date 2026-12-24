@@ -1,0 +1,25 @@
+Starting
+Thu Dec 24 10:17:12 UTC 2026
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4817.99it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+Layer 0, N=1, checks and timing complete
+Layer 0, N=128, checks and timing complete
+[{"layer": 0, "n": 1, "path": "native", "rounds": 10, "event_us_median": 2136.1378479003906, "event_us_p95": 2163.4054794311523, "wall_us_median": 2125.07505, "wall_us_p95": 2178.87517175}, {"layer": 0, "n": 1, "path": "split", "rounds": 10, "event_us_median": 2042.1498107910156, "event_us_p95": 2073.9224166870117, "wall_us_median": 2028.511035, "wall_us_p95": 2066.49807475}, {"layer": 0, "n": 1, "path": "fused", "rounds": 10, "event_us_median": 2003.4786224365234, "event_us_p95": 2062.529098510742, "wall_us_median": 2006.737905, "wall_us_p95": 2054.5739315}, {"layer": 0, "n": 128, "path": "native", "rounds": 10, "event_us_median": 2138.192901611328, "event_us_p95": 2195.2998123168945, "wall_us_median": 2127.6848775, "wall_us_p95": 2190.3098959999998}, {"layer": 0, "n": 128, "path": "split", "rounds": 10, "event_us_median": 2056.1973571777344, "event_us_p95": 2118.448287963867, "wall_us_median": 2050.7825725000002, "wall_us_p95": 2113.8848865}, {"layer": 0, "n": 128, "path": "fused", "rounds": 10, "event_us_median": 2032.9812622070312, "event_us_p95": 2080.0323638916016, "wall_us_median": 2027.350985, "wall_us_p95": 2056.3655895}]
+Validation native {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation split {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation fused {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation cross_split {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation cross_fused {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Full model round 1
+Full model round 2
+Full model round 3
+Full model round 4
+Full model round 5
+Full model round 6
+Full model round 7
+Full model round 8
+Full model round 9
+Full model round 10
+[{"path": "native", "rounds": 10, "ttft_ms_median": 67.464398, "ttft_ms_p95": 68.2218999, "tpot_ms_median": 61.858429933333326, "tpot_ms_p95": 62.44884193666667, "total_ms_median": 995.2821160000001, "total_ms_p95": 1004.91684515, "tok_s_median": 16.075847141170755, "tok_s_p95": 16.181392562545298, "peak_alloc_mib_median": 1453.14306640625, "peak_alloc_mib_p95": 1453.14306640625, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "split", "rounds": 10, "ttft_ms_median": 64.94410500000001, "ttft_ms_p95": 65.78551465, "tpot_ms_median": 59.40977086666666, "tpot_ms_p95": 60.22959541666667, "total_ms_median": 956.090668, "total_ms_p95": 969.2294459, "tok_s_median": 16.734814872180802, "tok_s_p95": 16.82964803123296, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "fused", "rounds": 10, "ttft_ms_median": 64.447555, "ttft_ms_p95": 65.40919869999999, "tpot_ms_median": 58.94068873333333, "tpot_ms_p95": 59.496265576666666, "total_ms_median": 948.5026845, "total_ms_p95": 957.68764175, "tok_s_median": 16.868692373513028, "tok_s_p95": 16.98076524083485, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "cross_split", "rounds": 10, "ttft_ms_median": 62.122036, "ttft_ms_p95": 62.75723265, "tpot_ms_median": 56.83346276666667, "tpot_ms_p95": 57.74711335333333, "total_ms_median": 914.71222, "total_ms_p95": 928.25361935, "tok_s_median": 17.49184035908489, "tok_s_p95": 17.63150390352898, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "cross_fused", "rounds": 10, "ttft_ms_median": 61.101665499999996, "ttft_ms_p95": 62.02951515, "tpot_ms_median": 55.68907393333333, "tpot_ms_p95": 56.33932972, "total_ms_median": 896.5212355, "total_ms_p95": 907.11946095, "tok_s_median": 17.846876528752418, "tok_s_p95": 17.97168015517797, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}]
+exit=0
+Thu Dec 24 10:19:42 UTC 2026

@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5507.92it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+1 15 native 99632 [{'id': 99632, 'token': '散', 'logit': 19.625}, {'id': 32664, 'token': '对', 'logit': 19.5}] True
+1 15 split 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.625}] True
+1 15 fused 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.5}] True
+1 15 cross_split 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.5}] True
+1 15 cross_fused 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.5}] True
+6 1 native 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.625}, {'id': 16, 'token': '1', 'logit': 21.5}] True
+6 1 split 16 [{'id': 16, 'token': '1', 'logit': 21.75}, {'id': 114566, 'token': '以下是', 'logit': 21.75}] True
+6 1 fused 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.625}, {'id': 16, 'token': '1', 'logit': 21.5}] True
+6 1 cross_split 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.875}, {'id': 16, 'token': '1', 'logit': 21.625}] True
+6 1 cross_fused 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.625}, {'id': 16, 'token': '1', 'logit': 21.5}] True
+exit=0

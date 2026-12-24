@@ -1,0 +1,96 @@
++ date -u -Iseconds
+2026-12-24T10:24:56+00:00
++ git rev-parse HEAD
+2a08e2607a16b65c1b8d50d42c5faabc3b98b0ec
++ manifest=/workspace/ascend-fuse/config/qwen3-0.6b.sha256
++ cd /model/Qwen3-0.6B
++ sha256sum -c /workspace/ascend-fuse/config/qwen3-0.6b.sha256
+config.json: OK
+generation_config.json: OK
+tokenizer.json: OK
+tokenizer_config.json: OK
+vocab.json: OK
+merges.txt: OK
+model.safetensors: OK
++ bash scripts/environment.sh runs/quick-1/env
+2026-12-24T10:25:02+00:00
+npu-host
+Linux 5.15.0-25-generic aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+Python 3.11.14
+/usr/local/python3.11.14/bin/python
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.2.1                   Version: 25.2.1                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 7     910B2               | OK            | 92.2        35                0    / 0             |
+| 0                         | 0000:42:00.0  | 0           0    / 0          3436 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 7                                                            |
++===========================+===============+====================================================+
+	Product Name                   : IT21HMDA_Bin5
+	Software Version               : 25.2.1
+	Firmware Version               : 7.7.0.9.220
+	Compatibility                  : OK
+/usr/local/Ascend/cann-8.5.1
+runtime
+Version=8.5.1
+hccl
+Version=8.5.1
+ops_nn
+Version=8.5.1
+echo "  Ascend 910B PyTorch Development Image"
+echo "  CANN Version:    8.5.1"
+torch 2.9.0+cpu torch_npu 2.9.0 transformers 5.3.0
+devices 1 Ascend910B2 _NPUDeviceProperties(name='Ascend910B2', total_memory=62420MB, cube_core_num=24, vector_core_num=48, uuid=00000000-0000-0000-0000-000000000000, L2_cache_size=192MB)
+schema npu::npu_add_rms_norm(Tensor x1, Tensor x2, Tensor gamma, float epsilon=9.9999999999999995e-07) -> (Tensor, Tensor, Tensor) npu::npu_rms_norm(Tensor input, Tensor gamma, float epsilon=9.9999999999999995e-07) -> (Tensor, Tensor)
+bf16 True
+sanity torch.float16 [2.0, 2.0] synchronized
+sanity torch.bfloat16 [2.0, 2.0] synchronized
+modeling_qwen3.py 797f86011625b2094753627e93a9369071bb6546f26547da89bb78c9a0eca338
++ python -u -m tests.test_aliasing --out runs/quick-1/raw
+[{"dtype": "bfloat16", "path": "split", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}, {"dtype": "bfloat16", "path": "fused", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "raw_shapes": [[128, 1024], [128, 1], [128, 1024]], "raw_types": ["torch.bfloat16", "torch.float32", "torch.bfloat16"], "rstd": {"max_abs": 0.0002339482307434082, "mean_abs": 5.7244673371315e-05, "max_rel": 0.00032447243575006723, "mean_rel": 8.09406628832221e-05, "cosine": 0.9999999950085492, "passed": true}, "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}, {"dtype": "float16", "path": "split", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}, {"dtype": "float16", "path": "fused", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "raw_shapes": [[128, 1024], [128, 1], [128, 1024]], "raw_types": ["torch.float16", "torch.float32", "torch.float16"], "rstd": {"max_abs": 2.4318695068359375e-05, "mean_abs": 6.473623216152191e-06, "max_rel": 3.5534572816686705e-05, "mean_rel": 9.145719559455756e-06, "cosine": 0.999999999929298, "passed": true}, "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}]
++ python -u -m tests.test_numerics --out runs/quick-1/raw --quick
+Numerics: 80 outputs, 0 failures
++ python -u -m src.benchmark --out runs/quick-1/raw --quick
+Round 1: 4 shape/dtype pairs
+Round 2: 4 shape/dtype pairs
+Round 3: 4 shape/dtype pairs
+Round 4: 4 shape/dtype pairs
+Round 5: 4 shape/dtype pairs
++ [[ quick == full ]]
++ python -u -m src.model_bench --model /model/Qwen3-0.6B --out runs/quick-1/check_model --warmup 5 --iters 10 --rounds 3 --tokens 4 --request-warmup 1
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5143.69it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+Layer 0, N=1, checks and timing complete
+Layer 0, N=128, checks and timing complete
+[{"layer": 0, "n": 1, "path": "native", "rounds": 3, "event_us_median": 2011.0340118408203, "event_us_p95": 2014.466552734375, "wall_us_median": 2011.0598999999997, "wall_us_p95": 2014.2117899999998}, {"layer": 0, "n": 1, "path": "split", "rounds": 3, "event_us_median": 1943.2580947875977, "event_us_p95": 1944.7052001953125, "wall_us_median": 1942.9355, "wall_us_p95": 1945.1108900000002}, {"layer": 0, "n": 1, "path": "fused", "rounds": 3, "event_us_median": 1916.6479110717773, "event_us_p95": 1919.117603302002, "wall_us_median": 1912.8438999999998, "wall_us_p95": 1913.4811}, {"layer": 0, "n": 128, "path": "native", "rounds": 3, "event_us_median": 2216.103935241699, "event_us_p95": 2493.161792755127, "wall_us_median": 2214.4741999999997, "wall_us_p95": 2217.72419}, {"layer": 0, "n": 128, "path": "split", "rounds": 3, "event_us_median": 2127.802085876465, "event_us_p95": 2135.6068420410156, "wall_us_median": 2129.0524, "wall_us_p95": 2131.80199}, {"layer": 0, "n": 128, "path": "fused", "rounds": 3, "event_us_median": 2101.453971862793, "event_us_p95": 2120.3774070739746, "wall_us_median": 2094.4217, "wall_us_p95": 2095.0157}]
+Validation native {'matched': 4, 'total': 4, 'first_difference_1based': None}
+Validation split {'matched': 4, 'total': 4, 'first_difference_1based': None}
+Validation fused {'matched': 4, 'total': 4, 'first_difference_1based': None}
+Validation cross_split {'matched': 4, 'total': 4, 'first_difference_1based': None}
+Validation cross_fused {'matched': 4, 'total': 4, 'first_difference_1based': None}
+Full model round 1
+Full model round 2
+Full model round 3
+[{"path": "native", "rounds": 3, "ttft_ms_median": 69.225505, "ttft_ms_p95": 69.8448526, "tpot_ms_median": 63.97613833333333, "tpot_ms_p95": 64.04163283333332, "total_ms_median": 261.15392, "total_ms_p95": 261.9697511, "tok_s_median": 15.316637789698886, "tok_s_p95": 15.400849702099071, "peak_alloc_mib_median": 1453.14306640625, "peak_alloc_mib_p95": 1453.14306640625, "peak_reserved_mib_median": 1580.0, "peak_reserved_mib_p95": 1580.0}, {"path": "split", "rounds": 3, "ttft_ms_median": 66.871706, "ttft_ms_p95": 67.0890776, "tpot_ms_median": 61.57867833333333, "tpot_ms_p95": 61.79738013333334, "total_ms_median": 251.597121, "total_ms_p95": 252.480156, "tok_s_median": 15.898433114423437, "tok_s_p95": 15.89954167373314, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1580.0, "peak_reserved_mib_p95": 1580.0}, {"path": "fused", "rounds": 3, "ttft_ms_median": 65.894995, "ttft_ms_p95": 66.1378294, "tpot_ms_median": 61.03363033333333, "tpot_ms_p95": 61.092644533333335, "total_ms_median": 248.995886, "total_ms_p95": 249.415763, "tok_s_median": 16.064522447571683, "tok_s_p95": 16.091222508676157, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1580.0, "peak_reserved_mib_p95": 1580.0}, {"path": "cross_split", "rounds": 3, "ttft_ms_median": 63.890864, "ttft_ms_p95": 63.9391859, "tpot_ms_median": 58.74711933333333, "tpot_ms_p95": 58.97637813333333, "total_ms_median": 240.04823, "total_ms_p95": 240.8599211, "tok_s_median": 16.663318034046743, "tok_s_p95": 16.6680202434386, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1580.0, "peak_reserved_mib_p95": 1580.0}, {"path": "cross_fused", "rounds": 3, "ttft_ms_median": 62.328951, "ttft_ms_p95": 62.675017200000006, "tpot_ms_median": 57.620995666666666, "tpot_ms_p95": 58.27183516666667, "total_ms_median": 235.576456, "total_ms_p95": 237.1829083, "tok_s_median": 16.97962550213422, "tok_s_p95": 17.05704955693266, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1580.0, "peak_reserved_mib_p95": 1580.0}]
++ date -u -Iseconds
+2026-12-24T10:26:39+00:00
++ echo 'Completed: runs/quick-1'
+Completed: runs/quick-1

@@ -1,0 +1,112 @@
+{
+  "native": {
+    "ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "text": "3, 3",
+    "teacher_predicted_ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "vs_native": {
+      "matched": 4,
+      "total": 4,
+      "first_difference_1based": null
+    }
+  },
+  "split": {
+    "ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "text": "3, 3",
+    "teacher_predicted_ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "vs_native": {
+      "matched": 4,
+      "total": 4,
+      "first_difference_1based": null
+    }
+  },
+  "fused": {
+    "ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "text": "3, 3",
+    "teacher_predicted_ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "vs_native": {
+      "matched": 4,
+      "total": 4,
+      "first_difference_1based": null
+    },
+    "vs_split": {
+      "matched": 4,
+      "total": 4,
+      "first_difference_1based": null
+    }
+  },
+  "cross_split": {
+    "ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "text": "3, 3",
+    "teacher_predicted_ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "vs_native": {
+      "matched": 4,
+      "total": 4,
+      "first_difference_1based": null
+    }
+  },
+  "cross_fused": {
+    "ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "text": "3, 3",
+    "teacher_predicted_ids": [
+      18,
+      11,
+      220,
+      18
+    ],
+    "vs_native": {
+      "matched": 4,
+      "total": 4,
+      "first_difference_1based": null
+    },
+    "vs_split": {
+      "matched": 4,
+      "total": 4,
+      "first_difference_1based": null
+    }
+  }
+}

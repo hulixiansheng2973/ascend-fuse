@@ -4,3 +4,7 @@
 *.sha256 text eol=lf
 *.npz binary
 *.png binary
+results/** -text
+.gitattributes text eol=lf
+.gitignore text eol=lf
+SHA256SUMS.txt text eol=lf

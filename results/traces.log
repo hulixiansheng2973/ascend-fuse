@@ -1,0 +1,40 @@
+capture results/traces/split_1 calls 20 stride (1024, 1)
+[2026-12-24 10:20:17] [INFO] [4927] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/split_1/npu-host_4883_20261224102017103_ascend_pt
+|/-[2026-12-24 10:20:19] [INFO] [4936] profiler.py: CANN profiling data parsed in a total time of 0:00:02.029709
+\[2026-12-24 10:20:20] [INFO] [4927] profiler.py: All profiling data parsed in a total time of 0:00:03.264736
+capture results/traces/fused_1 calls 20 stride (1024, 1)
+[2026-12-24 10:20:22] [INFO] [5207] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/fused_1/npu-host_4883_20261224102021657_ascend_pt
+|/-[2026-12-24 10:20:24] [INFO] [5216] profiler.py: CANN profiling data parsed in a total time of 0:00:02.029514
+\[2026-12-24 10:20:25] [INFO] [5207] profiler.py: All profiling data parsed in a total time of 0:00:03.256284
+capture results/traces/split_128 calls 20 stride (1024, 1)
+[2026-12-24 10:20:26] [INFO] [5490] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/split_128/npu-host_4883_20261224102026205_ascend_pt
+|/-[2026-12-24 10:20:28] [INFO] [5499] profiler.py: CANN profiling data parsed in a total time of 0:00:02.028029
+\[2026-12-24 10:20:29] [INFO] [5490] profiler.py: All profiling data parsed in a total time of 0:00:03.263940
+capture results/traces/fused_128 calls 20 stride (1024, 1)
+[2026-12-24 10:20:31] [INFO] [5828] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/fused_128/npu-host_4883_20261224102030746_ascend_pt
+|/-[2026-12-24 10:20:33] [INFO] [5837] profiler.py: CANN profiling data parsed in a total time of 0:00:02.028172
+\[2026-12-24 10:20:34] [INFO] [5828] profiler.py: All profiling data parsed in a total time of 0:00:03.260810
+capture results/traces/split_2048 calls 20 stride (1024, 1)
+[2026-12-24 10:20:35] [INFO] [6108] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/split_2048/npu-host_4883_20261224102035390_ascend_pt
+|/-[2026-12-24 10:20:37] [INFO] [6117] profiler.py: CANN profiling data parsed in a total time of 0:00:02.027960
+\[2026-12-24 10:20:39] [INFO] [6108] profiler.py: All profiling data parsed in a total time of 0:00:03.269597
+capture results/traces/fused_2048 calls 20 stride (1024, 1)
+[2026-12-24 10:20:40] [INFO] [6388] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/fused_2048/npu-host_4883_20261224102039957_ascend_pt
+|/-[2026-12-24 10:20:42] [INFO] [6397] profiler.py: CANN profiling data parsed in a total time of 0:00:02.027804
+\[2026-12-24 10:20:43] [INFO] [6388] profiler.py: All profiling data parsed in a total time of 0:00:03.267482
+capture results/traces/split_128_strided calls 20 stride (2048, 2)
+[2026-12-24 10:20:44] [INFO] [6668] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/split_128_strided/npu-host_4883_20261224102044554_ascend_pt
+|/-[2026-12-24 10:20:47] [INFO] [6677] profiler.py: CANN profiling data parsed in a total time of 0:00:02.029033
+\[2026-12-24 10:20:48] [INFO] [6668] profiler.py: All profiling data parsed in a total time of 0:00:03.271542
+capture results/traces/fused_128_strided calls 20 stride (2048, 2)
+[2026-12-24 10:20:49] [INFO] [6960] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/results/traces/fused_128_strided/npu-host_4883_20261224102049090_ascend_pt
+|/-[2026-12-24 10:20:51] [INFO] [6969] profiler.py: CANN profiling data parsed in a total time of 0:00:02.027165
+\[2026-12-24 10:20:52] [INFO] [6960] profiler.py: All profiling data parsed in a total time of 0:00:03.270702
+{'path': 'fused', 'rows': 1, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 1, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 1.6090000000000004, 'kernel_sum_median_us': 1.6, 'host_op_mean_us': 66.36099999999999, 'enqueue_mean_us': 7.8835, 'kernel_counts': '{"AddRmsNorm": 20}'}
+{'path': 'fused', 'rows': 128, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 1, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 7.038000000000001, 'kernel_sum_median_us': 7.029999999999999, 'host_op_mean_us': 67.3875, 'enqueue_mean_us': 8.1025, 'kernel_counts': '{"AddRmsNorm": 20}'}
+{'path': 'fused', 'rows': 128, 'layout': 'strided', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 23.764, 'kernel_sum_median_us': 23.71, 'host_op_mean_us': 99.21149999999999, 'enqueue_mean_us': 8.8785, 'kernel_counts': '{"AddRmsNorm": 20, "aclnnContiguous_StridedSliceAiCore_StridedSlice": 20}'}
+{'path': 'fused', 'rows': 2048, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 1, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 17.197, 'kernel_sum_median_us': 17.009999999999998, 'host_op_mean_us': 67.9465, 'enqueue_mean_us': 8.129499999999998, 'kernel_counts': '{"AddRmsNorm": 20}'}
+{'path': 'split', 'rows': 1, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 5.1579999999999995, 'kernel_sum_median_us': 5.16, 'host_op_mean_us': 79.57749999999997, 'enqueue_mean_us': 12.505999999999998, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20}'}
+{'path': 'split', 'rows': 128, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 10.053999999999998, 'kernel_sum_median_us': 10.11, 'host_op_mean_us': 98.908, 'enqueue_mean_us': 15.344000000000003, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20}'}
+{'path': 'split', 'rows': 128, 'layout': 'strided', 'calls': 20, 'kernels_per_call': 3, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 25.228, 'kernel_sum_median_us': 24.89, 'host_op_mean_us': 84.84449999999998, 'enqueue_mean_us': 14.516500000000002, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20, "aclnnAdd_StridedSliceAiCore_StridedSlice": 20}'}
+{'path': 'split', 'rows': 2048, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 32.988, 'kernel_sum_median_us': 31.9, 'host_op_mean_us': 98.26200000000003, 'enqueue_mean_us': 15.24, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20}'}

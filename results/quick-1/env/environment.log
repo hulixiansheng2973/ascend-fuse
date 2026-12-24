@@ -1,0 +1,51 @@
+2026-12-24T10:25:02+00:00
+npu-host
+Linux 5.15.0-25-generic aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+Python 3.11.14
+/usr/local/python3.11.14/bin/python
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.2.1                   Version: 25.2.1                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 7     910B2               | OK            | 92.2        35                0    / 0             |
+| 0                         | 0000:42:00.0  | 0           0    / 0          3436 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 7                                                            |
++===========================+===============+====================================================+
+	Product Name                   : IT21HMDA_Bin5
+	Software Version               : 25.2.1
+	Firmware Version               : 7.7.0.9.220
+	Compatibility                  : OK
+/usr/local/Ascend/cann-8.5.1
+runtime
+Version=8.5.1
+hccl
+Version=8.5.1
+ops_nn
+Version=8.5.1
+echo "  Ascend 910B PyTorch Development Image"
+echo "  CANN Version:    8.5.1"
+torch 2.9.0+cpu torch_npu 2.9.0 transformers 5.3.0
+devices 1 Ascend910B2 _NPUDeviceProperties(name='Ascend910B2', total_memory=62420MB, cube_core_num=24, vector_core_num=48, uuid=00000000-0000-0000-0000-000000000000, L2_cache_size=192MB)
+schema npu::npu_add_rms_norm(Tensor x1, Tensor x2, Tensor gamma, float epsilon=9.9999999999999995e-07) -> (Tensor, Tensor, Tensor) npu::npu_rms_norm(Tensor input, Tensor gamma, float epsilon=9.9999999999999995e-07) -> (Tensor, Tensor)
+bf16 True
+sanity torch.float16 [2.0, 2.0] synchronized
+sanity torch.bfloat16 [2.0, 2.0] synchronized
+modeling_qwen3.py 797f86011625b2094753627e93a9369071bb6546f26547da89bb78c9a0eca338

@@ -1,0 +1,207 @@
++ date -u -Iseconds
+2026-12-24T10:28:15+00:00
++ git rev-parse HEAD
+78bd0814ab6160739f4f2cf771cc09511342c781
++ manifest=/workspace/ascend-fuse/config/qwen3-0.6b.sha256
++ cd /model/Qwen3-0.6B
++ sha256sum -c /workspace/ascend-fuse/config/qwen3-0.6b.sha256
+config.json: OK
+generation_config.json: OK
+tokenizer.json: OK
+tokenizer_config.json: OK
+vocab.json: OK
+merges.txt: OK
+model.safetensors: OK
++ bash scripts/environment.sh runs/full-1/env
+2026-12-24T10:28:21+00:00
+npu-host
+Linux 5.15.0-25-generic aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+Python 3.11.14
+/usr/local/python3.11.14/bin/python
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.2.1                   Version: 25.2.1                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 7     910B2               | OK            | 92.1        35                0    / 0             |
+| 0                         | 0000:42:00.0  | 0           0    / 0          3436 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 7                                                            |
++===========================+===============+====================================================+
+	Product Name                   : IT21HMDA_Bin5
+	Software Version               : 25.2.1
+	Firmware Version               : 7.7.0.9.220
+	Compatibility                  : OK
+/usr/local/Ascend/cann-8.5.1
+runtime
+Version=8.5.1
+hccl
+Version=8.5.1
+ops_nn
+Version=8.5.1
+echo "  Ascend 910B PyTorch Development Image"
+echo "  CANN Version:    8.5.1"
+torch 2.9.0+cpu torch_npu 2.9.0 transformers 5.3.0
+devices 1 Ascend910B2 _NPUDeviceProperties(name='Ascend910B2', total_memory=62420MB, cube_core_num=24, vector_core_num=48, uuid=00000000-0000-0000-0000-000000000000, L2_cache_size=192MB)
+schema npu::npu_add_rms_norm(Tensor x1, Tensor x2, Tensor gamma, float epsilon=9.9999999999999995e-07) -> (Tensor, Tensor, Tensor) npu::npu_rms_norm(Tensor input, Tensor gamma, float epsilon=9.9999999999999995e-07) -> (Tensor, Tensor)
+bf16 True
+sanity torch.float16 [2.0, 2.0] synchronized
+sanity torch.bfloat16 [2.0, 2.0] synchronized
+modeling_qwen3.py 797f86011625b2094753627e93a9369071bb6546f26547da89bb78c9a0eca338
++ python -u -m tests.test_aliasing --out runs/full-1/raw
+[{"dtype": "bfloat16", "path": "split", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}, {"dtype": "bfloat16", "path": "fused", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "raw_shapes": [[128, 1024], [128, 1], [128, 1024]], "raw_types": ["torch.bfloat16", "torch.float32", "torch.bfloat16"], "rstd": {"max_abs": 0.0002339482307434082, "mean_abs": 5.7244673371315e-05, "max_rel": 0.00032447243575006723, "mean_rel": 8.09406628832221e-05, "cosine": 0.9999999950085492, "passed": true}, "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}, {"dtype": "float16", "path": "split", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}, {"dtype": "float16", "path": "fused", "unchanged": true, "no_alias": true, "repeat_exact": true, "strides": [[1024, 1], [1024, 1], [1], [1024, 1], [1024, 1]], "raw_shapes": [[128, 1024], [128, 1], [128, 1024]], "raw_types": ["torch.float16", "torch.float32", "torch.float16"], "rstd": {"max_abs": 2.4318695068359375e-05, "mean_abs": 6.473623216152191e-06, "max_rel": 3.5534572816686705e-05, "mean_rel": 9.145719559455756e-06, "cosine": 0.999999999929298, "passed": true}, "view_stride": [2048, 2], "wrapper_rejects_strided": true, "raw_strided_ok": true, "explicit_copy_new_storage": true}]
++ python -u -m tests.test_numerics --out runs/full-1/raw
+Numerics: 256 outputs, 0 failures
++ python -u -m src.benchmark --out runs/full-1/raw
+Round 1: 48 shape/dtype pairs
+Round 2: 48 shape/dtype pairs
+Round 3: 48 shape/dtype pairs
+Round 4: 48 shape/dtype pairs
+Round 5: 48 shape/dtype pairs
++ [[ full == full ]]
++ python -u -m profiling.profile_ops --out runs/full-1/traces
+capture runs/full-1/traces/split_1 calls 20 stride (1024, 1)
+[2026-12-24 10:30:09] [INFO] [9627] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/split_1/npu-host_9583_20261224103009418_ascend_pt
+|/-[2026-12-24 10:30:11] [INFO] [9636] profiler.py: CANN profiling data parsed in a total time of 0:00:02.028133
+\[2026-12-24 10:30:13] [INFO] [9627] profiler.py: All profiling data parsed in a total time of 0:00:03.266195
+capture runs/full-1/traces/fused_1 calls 20 stride (1024, 1)
+[2026-12-24 10:30:14] [INFO] [9907] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/fused_1/npu-host_9583_20261224103013973_ascend_pt
+|/-[2026-12-24 10:30:16] [INFO] [9916] profiler.py: CANN profiling data parsed in a total time of 0:00:02.028199
+\[2026-12-24 10:30:17] [INFO] [9907] profiler.py: All profiling data parsed in a total time of 0:00:03.257076
+capture runs/full-1/traces/split_128 calls 20 stride (1024, 1)
+[2026-12-24 10:30:18] [INFO] [10190] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/split_128/npu-host_9583_20261224103018515_ascend_pt
+|/-[2026-12-24 10:30:21] [INFO] [10199] profiler.py: CANN profiling data parsed in a total time of 0:00:02.027937
+\[2026-12-24 10:30:22] [INFO] [10190] profiler.py: All profiling data parsed in a total time of 0:00:03.263123
+capture runs/full-1/traces/fused_128 calls 20 stride (1024, 1)
+[2026-12-24 10:30:23] [INFO] [10470] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/fused_128/npu-host_9583_20261224103023052_ascend_pt
+|/-[2026-12-24 10:30:25] [INFO] [10479] profiler.py: CANN profiling data parsed in a total time of 0:00:02.027472
+\[2026-12-24 10:30:26] [INFO] [10470] profiler.py: All profiling data parsed in a total time of 0:00:03.257589
+capture runs/full-1/traces/split_2048 calls 20 stride (1024, 1)
+[2026-12-24 10:30:28] [INFO] [10750] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/split_2048/npu-host_9583_20261224103027699_ascend_pt
+|/-[2026-12-24 10:30:30] [INFO] [10759] profiler.py: CANN profiling data parsed in a total time of 0:00:02.028099
+\[2026-12-24 10:30:31] [INFO] [10750] profiler.py: All profiling data parsed in a total time of 0:00:03.265303
+capture runs/full-1/traces/fused_2048 calls 20 stride (1024, 1)
+[2026-12-24 10:30:32] [INFO] [11030] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/fused_2048/npu-host_9583_20261224103032232_ascend_pt
+|/-[2026-12-24 10:30:34] [INFO] [11039] profiler.py: CANN profiling data parsed in a total time of 0:00:02.028408
+\[2026-12-24 10:30:35] [INFO] [11030] profiler.py: All profiling data parsed in a total time of 0:00:03.259048
+capture runs/full-1/traces/split_128_strided calls 20 stride (2048, 2)
+[2026-12-24 10:30:37] [INFO] [11310] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/split_128_strided/npu-host_9583_20261224103036821_ascend_pt
+|/-[2026-12-24 10:30:39] [INFO] [11319] profiler.py: CANN profiling data parsed in a total time of 0:00:02.027403
+\[2026-12-24 10:30:40] [INFO] [11310] profiler.py: All profiling data parsed in a total time of 0:00:03.269324
+capture runs/full-1/traces/fused_128_strided calls 20 stride (2048, 2)
+[2026-12-24 10:30:41] [INFO] [11590] profiler.py: Start parsing profiling data: /workspace/ascend-fuse/runs/full-1/traces/fused_128_strided/npu-host_9583_20261224103041351_ascend_pt
+|/-[2026-12-24 10:30:43] [INFO] [11599] profiler.py: CANN profiling data parsed in a total time of 0:00:02.028401
+\[2026-12-24 10:30:44] [INFO] [11590] profiler.py: All profiling data parsed in a total time of 0:00:03.263516
++ python -m profiling.analyze --out runs/full-1/traces
+{'path': 'fused', 'rows': 1, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 1, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 1.5989999999999998, 'kernel_sum_median_us': 1.58, 'host_op_mean_us': 67.0995, 'enqueue_mean_us': 7.827499999999999, 'kernel_counts': '{"AddRmsNorm": 20}'}
+{'path': 'fused', 'rows': 128, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 1, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 7.081, 'kernel_sum_median_us': 7.0600000000000005, 'host_op_mean_us': 70.8395, 'enqueue_mean_us': 8.8435, 'kernel_counts': '{"AddRmsNorm": 20}'}
+{'path': 'fused', 'rows': 128, 'layout': 'strided', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 22.578000000000007, 'kernel_sum_median_us': 22.63, 'host_op_mean_us': 99.88749999999999, 'enqueue_mean_us': 8.959999999999999, 'kernel_counts': '{"AddRmsNorm": 20, "aclnnContiguous_StridedSliceAiCore_StridedSlice": 20}'}
+{'path': 'fused', 'rows': 2048, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 1, 'enqueues_per_call': 1.0, 'kernel_sum_mean_us': 16.926000000000002, 'kernel_sum_median_us': 17.09, 'host_op_mean_us': 68.28, 'enqueue_mean_us': 9.615, 'kernel_counts': '{"AddRmsNorm": 20}'}
+{'path': 'split', 'rows': 1, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 5.264999999999999, 'kernel_sum_median_us': 5.279999999999999, 'host_op_mean_us': 79.556, 'enqueue_mean_us': 12.76, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20}'}
+{'path': 'split', 'rows': 128, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 9.924999999999999, 'kernel_sum_median_us': 9.879999999999999, 'host_op_mean_us': 97.18600000000002, 'enqueue_mean_us': 16.484500000000004, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20}'}
+{'path': 'split', 'rows': 128, 'layout': 'strided', 'calls': 20, 'kernels_per_call': 3, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 26.787, 'kernel_sum_median_us': 26.95, 'host_op_mean_us': 86.861, 'enqueue_mean_us': 14.872500000000002, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20, "aclnnAdd_StridedSliceAiCore_StridedSlice": 20}'}
+{'path': 'split', 'rows': 2048, 'layout': 'dense', 'calls': 20, 'kernels_per_call': 2, 'enqueues_per_call': 2.0, 'kernel_sum_mean_us': 29.326000000000004, 'kernel_sum_median_us': 29.32, 'host_op_mean_us': 98.33899999999998, 'enqueue_mean_us': 15.9455, 'kernel_counts': '{"RmsNorm": 20, "aclnnAdd_AddAiCore_Add": 20}'}
++ for name in model confirm
++ python -u -m src.model_bench --model /model/Qwen3-0.6B --out runs/full-1/model --warmup 50 --iters 200 --rounds 10 --request-warmup 2
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5092.98it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+Layer 0, N=1, checks and timing complete
+Layer 0, N=128, checks and timing complete
+[{"layer": 0, "n": 1, "path": "native", "rounds": 10, "event_us_median": 2206.7230224609375, "event_us_p95": 2217.424156188965, "wall_us_median": 2193.0809025, "wall_us_p95": 2202.4516262499997}, {"layer": 0, "n": 1, "path": "split", "rounds": 10, "event_us_median": 2095.9745025634766, "event_us_p95": 2138.6276092529297, "wall_us_median": 2084.1821124999997, "wall_us_p95": 2126.83314375}, {"layer": 0, "n": 1, "path": "fused", "rounds": 10, "event_us_median": 2074.4508361816406, "event_us_p95": 2110.7438888549805, "wall_us_median": 2067.9591925, "wall_us_p95": 2106.22837525}, {"layer": 0, "n": 128, "path": "native", "rounds": 10, "event_us_median": 2255.9362030029297, "event_us_p95": 2294.865249633789, "wall_us_median": 2245.5951425000003, "wall_us_p95": 2289.31673175}, {"layer": 0, "n": 128, "path": "split", "rounds": 10, "event_us_median": 2157.496566772461, "event_us_p95": 2190.954719543457, "wall_us_median": 2151.1685125000004, "wall_us_p95": 2182.96808075}, {"layer": 0, "n": 128, "path": "fused", "rounds": 10, "event_us_median": 2135.545654296875, "event_us_p95": 2165.416847229004, "wall_us_median": 2130.568825, "wall_us_p95": 2156.466154}]
+Validation native {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation split {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation fused {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation cross_split {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation cross_fused {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Full model round 1
+Full model round 2
+Full model round 3
+Full model round 4
+Full model round 5
+Full model round 6
+Full model round 7
+Full model round 8
+Full model round 9
+Full model round 10
+[{"path": "native", "rounds": 10, "ttft_ms_median": 69.9016355, "ttft_ms_p95": 71.11842635, "tpot_ms_median": 64.36685576666667, "tpot_ms_p95": 65.47527400666667, "total_ms_median": 1035.492284, "total_ms_p95": 1052.9190927, "tok_s_median": 15.451725306101263, "tok_s_p95": 15.558795406155419, "peak_alloc_mib_median": 1453.14306640625, "peak_alloc_mib_p95": 1453.14306640625, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "split", "rounds": 10, "ttft_ms_median": 67.4121625, "ttft_ms_p95": 68.33953484999999, "tpot_ms_median": 61.680128366666665, "tpot_ms_p95": 62.97540106333333, "total_ms_median": 992.614088, "total_ms_p95": 1012.9107314, "tok_s_median": 16.11905454702172, "tok_s_p95": 16.233563087876956, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "fused", "rounds": 10, "ttft_ms_median": 66.714693, "ttft_ms_p95": 68.25625794999999, "tpot_ms_median": 61.161089000000004, "tpot_ms_p95": 62.507743733333335, "total_ms_median": 983.9731595000001, "total_ms_p95": 1005.82965855, "tok_s_median": 16.260606341628566, "tok_s_p95": 16.397338387314495, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "cross_split", "rounds": 10, "ttft_ms_median": 64.3040215, "ttft_ms_p95": 65.91802265, "tpot_ms_median": 58.74754703333333, "tpot_ms_p95": 60.13816762333333, "total_ms_median": 945.536407, "total_ms_p95": 967.9905369999999, "tok_s_median": 16.92165429746048, "tok_s_p95": 17.029990650584722, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "cross_fused", "rounds": 10, "ttft_ms_median": 63.1534215, "ttft_ms_p95": 63.59833795, "tpot_ms_median": 57.52316736666667, "tpot_ms_p95": 58.381625586666665, "total_ms_median": 926.0331435, "total_ms_p95": 939.19693965, "tok_s_median": 17.278187719983592, "tok_s_p95": 17.368577738317043, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}]
++ for name in model confirm
++ python -u -m src.model_bench --model /model/Qwen3-0.6B --out runs/full-1/confirm --warmup 50 --iters 200 --rounds 10 --request-warmup 2
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5157.80it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+Layer 0, N=1, checks and timing complete
+Layer 0, N=128, checks and timing complete
+[{"layer": 0, "n": 1, "path": "native", "rounds": 10, "event_us_median": 2113.826370239258, "event_us_p95": 2141.2515411376953, "wall_us_median": 2103.0499149999996, "wall_us_p95": 2136.07003675}, {"layer": 0, "n": 1, "path": "split", "rounds": 10, "event_us_median": 2028.715591430664, "event_us_p95": 2083.612274169922, "wall_us_median": 2027.662835, "wall_us_p95": 2055.1250485}, {"layer": 0, "n": 1, "path": "fused", "rounds": 10, "event_us_median": 2001.5034484863281, "event_us_p95": 2040.8345184326172, "wall_us_median": 1988.6658575000001, "wall_us_p95": 2032.2046025000002}, {"layer": 0, "n": 128, "path": "native", "rounds": 10, "event_us_median": 2167.415084838867, "event_us_p95": 2225.9646072387695, "wall_us_median": 2163.5132750000002, "wall_us_p95": 2213.9527747499997}, {"layer": 0, "n": 128, "path": "split", "rounds": 10, "event_us_median": 2096.8502044677734, "event_us_p95": 2118.3131713867188, "wall_us_median": 2084.5068225, "wall_us_p95": 2115.33238325}, {"layer": 0, "n": 128, "path": "fused", "rounds": 10, "event_us_median": 2063.158493041992, "event_us_p95": 2089.6983642578125, "wall_us_median": 2060.4536325, "wall_us_p95": 2087.36153775}]
+Validation native {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation split {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation fused {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation cross_split {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Validation cross_fused {'matched': 16, 'total': 16, 'first_difference_1based': None}
+Full model round 1
+Full model round 2
+Full model round 3
+Full model round 4
+Full model round 5
+Full model round 6
+Full model round 7
+Full model round 8
+Full model round 9
+Full model round 10
+[{"path": "native", "rounds": 10, "ttft_ms_median": 66.6149455, "ttft_ms_p95": 67.30732210000001, "tpot_ms_median": 60.76461193333333, "tpot_ms_p95": 61.322680006666666, "total_ms_median": 978.1854915, "total_ms_p95": 987.1475222, "tok_s_median": 16.356824114529715, "tok_s_p95": 16.449183303613186, "peak_alloc_mib_median": 1453.14306640625, "peak_alloc_mib_p95": 1453.14306640625, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "split", "rounds": 10, "ttft_ms_median": 64.617413, "ttft_ms_p95": 65.40283310000001, "tpot_ms_median": 58.853679299999996, "tpot_ms_p95": 59.501294689999995, "total_ms_median": 947.110536, "total_ms_p95": 957.7861031, "tok_s_median": 16.893494068707113, "tok_s_p95": 17.01949226334464, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "fused", "rounds": 10, "ttft_ms_median": 63.7965405, "ttft_ms_p95": 65.01680195, "tpot_ms_median": 58.229182699999996, "tpot_ms_p95": 59.14005211, "total_ms_median": 937.368199, "total_ms_p95": 952.1175836, "tok_s_median": 17.069067055452383, "tok_s_p95": 17.193091187546923, "peak_alloc_mib_median": 1465.89453125, "peak_alloc_mib_p95": 1465.89453125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "cross_split", "rounds": 10, "ttft_ms_median": 62.171116, "ttft_ms_p95": 63.41434625, "tpot_ms_median": 56.41415146666667, "tpot_ms_p95": 57.19707416, "total_ms_median": 908.7404905, "total_ms_p95": 920.83553485, "tok_s_median": 17.606788891535807, "tok_s_p95": 17.746711312095986, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}, {"path": "cross_fused", "rounds": 10, "ttft_ms_median": 60.8560775, "ttft_ms_p95": 61.0813151, "tpot_ms_median": 55.2181674, "tpot_ms_p95": 55.69797636333333, "total_ms_median": 889.0598725, "total_ms_p95": 896.4716312, "tok_s_median": 17.996544072166646, "tok_s_p95": 18.132229856738622, "peak_alloc_mib_median": 1466.3955078125, "peak_alloc_mib_p95": 1466.3955078125, "peak_reserved_mib_median": 1582.0, "peak_reserved_mib_p95": 1582.0}]
++ python -u -m src.diagnostics --model /model/Qwen3-0.6B --settings runs/full-1/confirm/settings.json --out runs/full-1/diagnostics
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5999.88it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+Chat check 1
+Chat check 2
+Chat check 3
+Chat check 4
+Chat check 5
+Chat check 6
++ python -u -m src.inspect_logits --model /model/Qwen3-0.6B --out runs/full-1/diagnostics
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5004.81it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+1 15 native 99632 [{'id': 99632, 'token': '散', 'logit': 19.625}, {'id': 32664, 'token': '对', 'logit': 19.5}] True
+1 15 split 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.625}] True
+1 15 fused 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.5}] True
+1 15 cross_split 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.5}] True
+1 15 cross_fused 32664 [{'id': 32664, 'token': '对', 'logit': 19.625}, {'id': 99632, 'token': '散', 'logit': 19.5}] True
+6 1 native 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.625}, {'id': 16, 'token': '1', 'logit': 21.5}] True
+6 1 split 16 [{'id': 16, 'token': '1', 'logit': 21.75}, {'id': 114566, 'token': '以下是', 'logit': 21.75}] True
+6 1 fused 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.625}, {'id': 16, 'token': '1', 'logit': 21.5}] True
+6 1 cross_split 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.875}, {'id': 16, 'token': '1', 'logit': 21.625}] True
+6 1 cross_fused 114566 [{'id': 114566, 'token': '以下是', 'logit': 21.625}, {'id': 16, 'token': '1', 'logit': 21.5}] True
++ python scripts/audit.py runs/full-1
+PASS | 256 outputs, 4 alias checks, 9600 timing rows, 48 configurations
+PASS | 8 independent profiler captures, 20 complete operator sequences each
+model | tokens matching native 800 / 800
+  split -> fused | total change -0.871% | faster in 10/10 paired rounds
+  cross_split -> cross_fused | total change -2.063% | faster in 10/10 paired rounds
+  native -> cross_fused | total change -10.571% | faster in 10/10 paired rounds
+confirm | tokens matching native 800 / 800
+  split -> fused | total change -1.029% | faster in 10/10 paired rounds
+  cross_split -> cross_fused | total change -2.166% | faster in 10/10 paired rounds
+  native -> cross_fused | total change -9.111% | faster in 10/10 paired rounds
+split -> fused | chat tokens matched 80 / 96
+cross_split -> cross_fused | chat tokens matched 96 / 96
+native -> cross_fused | chat tokens matched 94 / 96
+Replayed top-1 matches 10 / 10
+PASS | timing identities and per-round summaries reproduced
++ date -u -Iseconds
+2026-12-24T10:37:48+00:00
++ echo 'Completed: runs/full-1'
+Completed: runs/full-1

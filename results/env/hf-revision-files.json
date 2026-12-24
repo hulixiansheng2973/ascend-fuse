@@ -1,0 +1,52 @@
+[
+  {
+    "rfilename": ".gitattributes",
+    "blobId": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+    "sha256": null
+  },
+  {
+    "rfilename": "LICENSE",
+    "blobId": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+    "sha256": null
+  },
+  {
+    "rfilename": "README.md",
+    "blobId": "a50b19e76f5274f9ec99f5a5d99873dca5bff25e",
+    "sha256": null
+  },
+  {
+    "rfilename": "config.json",
+    "blobId": "f5c3703b78ae2a478ae15b247e9f855e0ce2107b",
+    "sha256": null
+  },
+  {
+    "rfilename": "generation_config.json",
+    "blobId": "20a8a9156fc8c3f25295ca067f61fdf120d517c5",
+    "sha256": null
+  },
+  {
+    "rfilename": "merges.txt",
+    "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+    "sha256": null
+  },
+  {
+    "rfilename": "model.safetensors",
+    "blobId": "a0458bbfda764d86cf930900d5f0f933933da9a3",
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  {
+    "rfilename": "tokenizer.json",
+    "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  {
+    "rfilename": "tokenizer_config.json",
+    "blobId": "417d038a63fa3de29cfde265caedae14d1a58d92",
+    "sha256": null
+  },
+  {
+    "rfilename": "vocab.json",
+    "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+    "sha256": null
+  }
+]

@@ -1,0 +1,366 @@
+{
+  "shared_weights": false,
+  "equal_weights": true,
+  "probes": [
+    {
+      "prompt": 1,
+      "step": 15,
+      "path": "native",
+      "id": 99632,
+      "token": "散",
+      "matches_original": true,
+      "top_gap": 0.125,
+      "top5": [
+        {
+          "id": 99632,
+          "token": "散",
+          "logit": 19.625
+        },
+        {
+          "id": 32664,
+          "token": "对",
+          "logit": 19.5
+        },
+        {
+          "id": 18493,
+          "token": "在",
+          "logit": 18.875
+        },
+        {
+          "id": 104460,
+          "token": "吸收",
+          "logit": 18.25
+        },
+        {
+          "id": 116465,
+          "token": "折射",
+          "logit": 17.5
+        }
+      ]
+    },
+    {
+      "prompt": 1,
+      "step": 15,
+      "path": "split",
+      "id": 32664,
+      "token": "对",
+      "matches_original": true,
+      "top_gap": 0.0,
+      "top5": [
+        {
+          "id": 32664,
+          "token": "对",
+          "logit": 19.625
+        },
+        {
+          "id": 99632,
+          "token": "散",
+          "logit": 19.625
+        },
+        {
+          "id": 18493,
+          "token": "在",
+          "logit": 18.875
+        },
+        {
+          "id": 104460,
+          "token": "吸收",
+          "logit": 18.5
+        },
+        {
+          "id": 116465,
+          "token": "折射",
+          "logit": 17.5
+        }
+      ]
+    },
+    {
+      "prompt": 1,
+      "step": 15,
+      "path": "fused",
+      "id": 32664,
+      "token": "对",
+      "matches_original": true,
+      "top_gap": 0.125,
+      "top5": [
+        {
+          "id": 32664,
+          "token": "对",
+          "logit": 19.625
+        },
+        {
+          "id": 99632,
+          "token": "散",
+          "logit": 19.5
+        },
+        {
+          "id": 18493,
+          "token": "在",
+          "logit": 18.875
+        },
+        {
+          "id": 104460,
+          "token": "吸收",
+          "logit": 18.375
+        },
+        {
+          "id": 116465,
+          "token": "折射",
+          "logit": 17.5
+        }
+      ]
+    },
+    {
+      "prompt": 1,
+      "step": 15,
+      "path": "cross_split",
+      "id": 32664,
+      "token": "对",
+      "matches_original": true,
+      "top_gap": 0.125,
+      "top5": [
+        {
+          "id": 32664,
+          "token": "对",
+          "logit": 19.625
+        },
+        {
+          "id": 99632,
+          "token": "散",
+          "logit": 19.5
+        },
+        {
+          "id": 18493,
+          "token": "在",
+          "logit": 18.75
+        },
+        {
+          "id": 104460,
+          "token": "吸收",
+          "logit": 18.375
+        },
+        {
+          "id": 116465,
+          "token": "折射",
+          "logit": 17.375
+        }
+      ]
+    },
+    {
+      "prompt": 1,
+      "step": 15,
+      "path": "cross_fused",
+      "id": 32664,
+      "token": "对",
+      "matches_original": true,
+      "top_gap": 0.125,
+      "top5": [
+        {
+          "id": 32664,
+          "token": "对",
+          "logit": 19.625
+        },
+        {
+          "id": 99632,
+          "token": "散",
+          "logit": 19.5
+        },
+        {
+          "id": 18493,
+          "token": "在",
+          "logit": 18.875
+        },
+        {
+          "id": 104460,
+          "token": "吸收",
+          "logit": 18.375
+        },
+        {
+          "id": 116465,
+          "token": "折射",
+          "logit": 17.5
+        }
+      ]
+    },
+    {
+      "prompt": 6,
+      "step": 1,
+      "path": "native",
+      "id": 114566,
+      "token": "以下是",
+      "matches_original": true,
+      "top_gap": 0.125,
+      "top5": [
+        {
+          "id": 114566,
+          "token": "以下是",
+          "logit": 21.625
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logit": 21.5
+        },
+        {
+          "id": 103942,
+          "token": "当然",
+          "logit": 21.125
+        },
+        {
+          "id": 87752,
+          "token": "以下",
+          "logit": 20.125
+        },
+        {
+          "id": 101124,
+          "token": "三个",
+          "logit": 20.125
+        }
+      ]
+    },
+    {
+      "prompt": 6,
+      "step": 1,
+      "path": "split",
+      "id": 16,
+      "token": "1",
+      "matches_original": true,
+      "top_gap": 0.0,
+      "top5": [
+        {
+          "id": 16,
+          "token": "1",
+          "logit": 21.75
+        },
+        {
+          "id": 114566,
+          "token": "以下是",
+          "logit": 21.75
+        },
+        {
+          "id": 103942,
+          "token": "当然",
+          "logit": 21.125
+        },
+        {
+          "id": 87752,
+          "token": "以下",
+          "logit": 20.25
+        },
+        {
+          "id": 101124,
+          "token": "三个",
+          "logit": 20.25
+        }
+      ]
+    },
+    {
+      "prompt": 6,
+      "step": 1,
+      "path": "fused",
+      "id": 114566,
+      "token": "以下是",
+      "matches_original": true,
+      "top_gap": 0.125,
+      "top5": [
+        {
+          "id": 114566,
+          "token": "以下是",
+          "logit": 21.625
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logit": 21.5
+        },
+        {
+          "id": 103942,
+          "token": "当然",
+          "logit": 21.0
+        },
+        {
+          "id": 87752,
+          "token": "以下",
+          "logit": 20.125
+        },
+        {
+          "id": 101124,
+          "token": "三个",
+          "logit": 20.125
+        }
+      ]
+    },
+    {
+      "prompt": 6,
+      "step": 1,
+      "path": "cross_split",
+      "id": 114566,
+      "token": "以下是",
+      "matches_original": true,
+      "top_gap": 0.25,
+      "top5": [
+        {
+          "id": 114566,
+          "token": "以下是",
+          "logit": 21.875
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logit": 21.625
+        },
+        {
+          "id": 103942,
+          "token": "当然",
+          "logit": 21.25
+        },
+        {
+          "id": 87752,
+          "token": "以下",
+          "logit": 20.375
+        },
+        {
+          "id": 101124,
+          "token": "三个",
+          "logit": 20.375
+        }
+      ]
+    },
+    {
+      "prompt": 6,
+      "step": 1,
+      "path": "cross_fused",
+      "id": 114566,
+      "token": "以下是",
+      "matches_original": true,
+      "top_gap": 0.125,
+      "top5": [
+        {
+          "id": 114566,
+          "token": "以下是",
+          "logit": 21.625
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logit": 21.5
+        },
+        {
+          "id": 103942,
+          "token": "当然",
+          "logit": 21.0
+        },
+        {
+          "id": 87752,
+          "token": "以下",
+          "logit": 20.125
+        },
+        {
+          "id": 101124,
+          "token": "三个",
+          "logit": 20.125
+        }
+      ]
+    }
+  ]
+}
