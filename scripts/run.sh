@@ -31,6 +31,7 @@ if [[ "$mode" == full ]]; then
       --warmup 50 --iters 200 --rounds 10 --request-warmup 2
   done
   python -u -m src.diagnostics --model "$MODEL_DIR" --settings "$run/confirm/settings.json" --out "$run/diagnostics"
+  python -u -m src.inspect_logits --model "$MODEL_DIR" --out "$run/diagnostics"
   python scripts/audit.py "$run"
 else
   python -u -m src.model_bench --model "$MODEL_DIR" --out "$run/check_model" \
